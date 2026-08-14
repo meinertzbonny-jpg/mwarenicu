@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mwareni Senior School - CU Offering & Financial Report</title>
+<style>
+#loginOverlay{position:fixed;inset:0;background:linear-gradient(135deg,#0b4029,#155b3b);z-index:9999;display:grid;place-items:center;padding:20px}
+.loginBox{background:#fff;width:min(420px,100%);padding:30px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+.loginBox .loginLogo{font-size:42px;color:#d4a72c}.loginBox h2{color:#155b3b;margin:8px 0}.loginBox input{margin:10px 0}.loginError{color:#a52b2b;min-height:20px;font-size:13px}
+:root{--green:#155b3b;--light:#eef8f2;--gold:#d4a72c;--ink:#17352a;--muted:#68766f;--red:#a52b2b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f8f6;color:var(--ink)}
+header{background:linear-gradient(135deg,#155b3b,#0b4029);color:#fff;padding:28px 18px}
+.wrap{max-width:1200px;margin:auto}.brand{display:flex;align-items:center;gap:16px}.logo{width:58px;height:58px;background:var(--gold);border-radius:15px;display:grid;place-items:center;font-size:31px;font-weight:bold;color:#fff}
+h1{margin:0;font-size:29px}.sub{margin:6px 0 0;opacity:.9}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tab{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:9px;cursor:pointer}.tab.active{background:var(--gold);color:#16291f}
+main{padding:25px 18px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card,section{background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 25px rgba(21,91,59,.08);margin-bottom:20px}.card small{color:var(--muted)}.big{font-size:27px;font-weight:800;margin-top:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #d5e1da;border-radius:9px;font-size:14px}textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#fff}.gold{background:var(--gold);color:#1b2b20}.danger{background:#f7e1e1;color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:10px;border-bottom:1px solid #e6eee9;text-align:left;font-size:13px}th{background:var(--light)}
+.note{background:var(--light);border-left:4px solid var(--green);padding:13px;border-radius:8px}.service-card{border:1px solid #dfeae4;border-radius:12px;padding:15px;margin:10px 0}.service-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{background:var(--light);padding:6px 9px;border-radius:20px;font-weight:700}.balance{font-size:36px;color:var(--green);font-weight:900}.progress{height:14px;background:#e7eee9;border-radius:20px;overflow:hidden;margin-top:10px}.progress>div{height:100%;background:var(--green);width:0%;transition:.3s}
+.sign{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.signature{padding-top:35px;border-bottom:1px solid #222;text-align:center}.center{text-align:center}.cover{min-height:65vh;display:grid;place-items:center;text-align:center}.cover h2{font-size:42px;color:var(--green);margin:10px}.crosses{font-size:30px;color:var(--gold);letter-spacing:10px}.muted{color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.two,.sign{grid-template-columns:1fr}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.tabs{overflow:auto;flex-wrap:nowrap}.cover h2{font-size:30px}}
+@media print{header{background:#fff;color:#000;border-bottom:2px solid #222}.tabs,button,form{display:none!important}.page{display:block!important}.card,section{box-shadow:none;border:1px solid #ddd}.cover{min-height:auto}}
+</style>
+</head>
+<body>
+<div id="loginOverlay">
+ <div class="loginBox">
+  <div class="loginLogo">✝</div>
+  <h2>Mwareni Secondary  School</h2>
+  <p>Christian Union (CU) Offering System</p>
+  <input type="password" id="sitePassword" placeholder="Enter website password" autocomplete="off">
+  <div class="loginError" id="loginError"></div>
+  <button class="primary" onclick="login()">Open CU System</button>
+  <p class="muted" style="font-size:12px;margin-top:18px">CU Administrator: meinertzbonny@gmail.com</p>
+ </div>
+</div>
+<header>
+<div class="wrap">
+  <div class="brand"><div class="logo">✝</div><div><h1>MWARENI SENIOR SCHOOL</h1><div class="sub">Christian Union (CU) Offering & Financial Report</div></div></div>
+  <div class="tabs">
+    <button class="tab active" onclick="showPage('home',this)">Cover</button>
+    <button class="tab" onclick="showPage('records',this)">Offering Records</button>
+    <button class="tab" onclick="showPage('services',this)">Services</button>
+    <button class="tab" onclick="showPage('expenses',this)">Expenses</button>
+    <button class="tab" onclick="showPage('analysis',this)">Term Analysis</button>
+    <button class="tab" onclick="showPage('officers',this)">Officers</button>
+    <button class="tab" onclick="showPage('termreport',this)">Term Report</button>
+    <button class="tab" onclick="showPage('audit',this)">Audit Log</button>
+    <button class="tab" onclick="showPage('signatures',this)">Signatures</button>
+    <button class="tab" onclick="logout()">Lock</button>
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+<div id="home" class="page active">
+<section class="home">
+ <div>
+  <div class="crosses">✝ ✝ ✝</div>
+  <h2>MWARENI Secondary SCHOOL</h2>
+  <h3>CHRISTIAN UNION (CU)</h3>
+  <h3>OFFERING COLLECTION REPORT</h3>
+  <p class="muted">Financial record • Collection • Expenditure • Term analysis</p>
+  <p><strong>CU Administrator:</strong> <a href="mailto:meinertzhagenbonny@gmail.com">meinertzhagenbonny@gmail.com</a></p>
+  <div class="note" style="max-width:650px;margin:25px auto;text-align:left">
+   This website is designed for the CU Secretary and Treasurer to keep an organized record of offerings collected, how funds were used, term balances, explanations and approvals.
+  </div>
+  <button class="primary" onclick="showPage('records',document.querySelectorAll('.tab')[1])">Start Recording</button>
+ </div>
+</section>
+</div>
+
+<div id="records" class="page">
+<section class="note"><strong>CU Weekly Structure:</strong> One CU service is held every Thursday. Term 1 has 13 weeks, Term 2 has 13 weeks, and Term 3 has 9 weeks. Use the Term and Week fields for every collection.</section>
+<section>
+ <h2>Professional Financial Summary</h2>
+ <div class="two">
+  <div><label>Opening Balance for Current Term (KSh)</label><input type="number" id="openingBalance" min="0" step=".01" placeholder="0.00"></div>
+  <div><label>Current Term</label><select id="dashboardTerm" onchange="renderDashboard()"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
+ </div>
+ <div class="note">
+ <strong>CU Secretary Dashboard:</strong> Select the term below. The system will show the progress of Thursday collections, expected weeks, collections entered, expenses and the remaining balance.
+ </div> Select the term below. The system will show the progress of Thursday collections, expected weeks, collections entered, expenses and the remaining balance.
+ <div class="two" style="margin-top:12px">
+  <div><label>Selected Term</label><select id="dashboardTerm2" onchange="document.getElementById('dashboardTerm').value=this.value;renderDashboard()"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
+  <div><label>Quick Actions</label><div class="actions"><button class="gold" onclick="backupData()">Backup Data</button><button class="primary" onclick="document.getElementById('restoreFile').click()">Restore Data</button><input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreData(event)"></div></div>
+ </div>
+</section>
+<div class="grid">
+ <div class="card"><small>Total Collected</small><div class="big" id="total">KSh 0.00</div></div>
+ <div class="card"><small>Total Used</small><div class="big" id="used">KSh 0.00</div></div>
+ <div class="card"><small>Number of Collections</small><div class="big" id="count">0</div></div>
+ <div class="card"><small>Term Balance</small><div class="big" id="balance">KSh 0.00</div></div>
+</div>
+<section>
+ <h2 id="dashboardTitle">Term 1 Progress — 13 Weeks</h2>
+ <div class="progress"><div id="termProgress"></div></div>
+ <div class="grid">
+  <div class="card"><small>Weeks Expected</small><div class="big" id="weeksExpected">13</div></div>
+  <div class="card"><small>Weeks Recorded</small><div class="big" id="weeksRecorded">0</div></div>
+  <div class="card"><small>Weeks Remaining</small><div class="big" id="weeksRemaining">13</div></div>
+  <div class="card"><small>Term Balance</small><div class="big" id="termBalance">KSh 0.00</div></div>
+ </div>
+</section>
+<div class="two">
+<section><h2>Record Thursday Offering</h2>
+<div class="note">Enter the collection from the Thursday CU service. Choose the correct term and week; the balance and term analysis update automatically.</div>
+<form id="offerForm">
+<label>Term</label><select id="oterm" required><option value="">Select term</option><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>Week</label><select id="oweek" required></select>
+<label>Date</label><input type="date" id="odate" required>
+<label>Service</label><select id="oservice" required></select>
+<label>Amount Collected (KSh)</label><input type="number" id="oamount" min="0" step=".01" required>
+<label>Collector / Secretary</label><input id="ocollector" placeholder="Name">
+<label>Remarks</label><textarea id="oremarks" placeholder="Optional remarks"></textarea>
+<div class="actions"><button class="primary">Save Offering</button><button type="button" class="danger" onclick="this.form.reset()">Clear</button></div>
+</form></section>
+<section><h2>All Offering Collections</h2>
+<div class="actions">
+ <button class="gold" onclick="filterRecords('all')">All Terms</button>
+ <button class="primary" onclick="filterRecords('Term 1')">Term 1</button>
+ <button class="primary" onclick="filterRecords('Term 2')">Term 2</button>
+ <button class="primary" onclick="filterRecords('Term 3')">Term 3</button>
+</div>
+<div style="overflow:auto"><table><thead><tr><th>Term</th><th>Week</th><th>Date</th><th>Service</th><th>Amount</th><th>Collector</th><th></th></tr></thead><tbody id="offerRows"></tbody></table></div>
+<div class="actions"><button class="gold" onclick="exportCSV()">Export CSV</button><button class="danger" onclick="clearOffers()">Delete All</button></div></section>
+</div>
+</div>
+
+<div id="services" class="page">
+<section><h2>Thursday CU Service</h2><p class="muted">Mwareni Senior School CU meets for one regular service every Thursday. The records are organized by term and week.</p><div id="serviceCards"></div></section>
+</div>
+
+<div id="expenses" class="page">
+<div class="two">
+<section><h2>Record Expenditure</h2>
+<form id="expenseForm">
+<label>Term</label><select id="eterm" required><option value="">Select term</option><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>Date</label><input type="date" id="edate" required>
+<label>Expense / Purpose</label><input id="edesc" placeholder="e.g. Bible study materials" required>
+<label>Amount Used (KSh)</label><input type="number" id="eamount" min="0" step=".01" required>
+<label>Authorized / Given To</label><input id="egiven" placeholder="Name">
+<label>Secretary's Explanation</label><textarea id="eexplain" placeholder="Explain how the money was used"></textarea>
+<div class="actions"><button class="primary">Save Expense</button></div>
+</form></section>
+<section><h2>Expense Register</h2><div style="overflow:auto"><table><thead><tr><th>Term</th><th>Week</th><th>Date</th><th>What Was Used For</th><th>Amount</th><th>Given To</th><th>Explanation</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
+</div>
+<section><h2>End-of-Term Money Summary</h2><table><thead><tr><th>Date / Period</th><th>Amount Collected</th><th>Amount Used</th><th>Balance</th><th>Treasurer Handover</th></tr></thead><tbody id="termRows"></tbody></table></section>
+</div>
+
+<div id="officers" class="page">
+<section>
+<h2>CU Officers & Administration</h2>
+<div class="two">
+<div><label>CU Patron</label><input id="offPatron" placeholder="Full name"></div>
+<div><label>CU Chairperson</label><input id="offChair" placeholder="Full name"></div>
+<div><label>CU Secretary</label><input id="offSecretary" placeholder="Full name"></div>
+<div><label>CU Treasurer</label><input id="offTreasurer" placeholder="Full name"></div>
+</div>
+<label>Other Committee Members / Roles</label>
+<textarea id="offOther" placeholder="Name — Role"></textarea>
+<label>Academic Year</label><input id="academicYear" value="2026">
+<div class="actions"><button class="primary" onclick="saveOfficers()">Save Officers</button></div>
+</section>
+</div>
+
+<div id="termreport" class="page">
+<section>
+<h2>Professional Term Closing Report</h2>
+<label>Term</label><select id="reportTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<div class="grid">
+<div class="card"><small>Opening Balance</small><div class="big" id="rOpening">KSh 0.00</div></div>
+<div class="card"><small>Total Collected</small><div class="big" id="rCollected">KSh 0.00</div></div>
+<div class="card"><small>Total Expenditure</small><div class="big" id="rSpent">KSh 0.00</div></div>
+<div class="card"><small>Closing Balance</small><div class="big" id="rClosing">KSh 0.00</div></div>
+</div>
+<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody id="reportRows"></tbody></table>
+<label>Term Secretary's Summary</label><textarea id="termSummary" placeholder="Write achievements, challenges, expenditure explanation and recommendations."></textarea>
+<div class="actions"><button class="primary" onclick="saveTermReport()">Save Term Report</button><button class="gold" onclick="window.print()">Print Term Report</button></div>
+</section>
+</div>
+
+<div id="audit" class="page">
+<section>
+<h2>Audit / Activity Log</h2>
+<p class="muted">This records important actions such as adding and deleting financial records.</p>
+<div style="overflow:auto"><table><thead><tr><th>Date & Time</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+<button class="danger" onclick="clearAudit()">Clear Audit Log</button>
+</section>
+</div>
+
+<div id="analysis" class="page">
+<section><h2>Term Analysis</h2><div class="grid">
+<div class="card"><small>Total Offering</small><div class="big" id="aTotal">KSh 0.00</div></div>
+<div class="card"><small>Total Expenditure</small><div class="big" id="aUsed">KSh 0.00</div></div>
+<div class="card"><small>Balance Remaining</small><div class="big" id="aBalance">KSh 0.00</div></div>
+<div class="card"><small>Average Collection</small><div class="big" id="aAvg">KSh 0.00</div></div>
+</div>
+<h3>Term / Service Analysis</h3>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="card"><small>Term 1</small><div class="big">13 Weeks</div></div>
+<div class="card"><small>Term 2</small><div class="big">13 Weeks</div></div>
+<div class="card"><small>Term 3</small><div class="big">9 Weeks</div></div>
+</div>
+<div style="overflow:auto"><table><thead><tr><th>Term</th><th>Weeks</th><th>Collections</th><th>Total Collected</th><th>Share of Total</th></tr></thead><tbody id="analysisRows"></tbody></table></div>
+<label>Overall Secretary's Report / Explanation</label><textarea id="secretaryReport" placeholder="Write the summary of the term, collection, expenditure, challenges and recommendations..."></textarea>
+<div class="actions"><button class="primary" onclick="saveReport()">Save Report</button><button class="gold" onclick="window.print()">Print Report</button></div>
+</section>
+</div>
+
+<div id="signatures" class="page">
+<section><h2>Verification, Handover & Signatures</h2>
+<div class="note">The treasurer should confirm the money received, money spent and balance remaining at the end of the term.</div>
+<div class="two">
+<div><label>Total Collected (KSh)</label><input id="sigCollected" readonly></div>
+<div><label>Total Used (KSh)</label><input id="sigUsed" readonly></div>
+</div>
+<div class="two">
+<div><label>Balance Handed Over (KSh)</label><input id="sigBalance" readonly></div>
+<div><label>Date of Handover</label><input type="date" id="handoverDate"></div>
+</div>
+<label>Treasurer's Confirmation / Remarks</label><textarea id="treasurerRemark" placeholder="Confirmation of money received and any remarks"></textarea>
+<div class="sign" style="margin-top:30px">
+<div><div class="signature">CU Secretary</div><p class="center muted">Name & Signature</p></div>
+<div><div class="signature">CU Treasurer</div><p class="center muted">Name & Signature</p></div>
+<div><div class="signature">CU Patron</div><p class="center muted">Name & Signature</p></div>
+</div>
+<div class="actions"><button class="primary" onclick="saveVerification()">Save Verification</button><button class="gold" onclick="window.print()">Print</button></div>
+</section>
+</div>
+</main>
+
+<script>
+function login(){
+ const entered=document.getElementById("sitePassword").value;
+ if(entered==="2545mwareni"){
+   sessionStorage.setItem("mwareni_logged_in","yes");
+   document.getElementById("loginOverlay").style.display="none";
+ }else{
+   document.getElementById("loginError").textContent="Incorrect password. Please try again.";
+ }
+}
+window.addEventListener("DOMContentLoaded",()=>{
+ if(sessionStorage.getItem("mwareni_logged_in")==="yes") document.getElementById("loginOverlay").style.display="none";
+ document.getElementById("sitePassword").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
+});
+function logout(){sessionStorage.removeItem("mwareni_logged_in");location.reload();}
+const services=["Thursday CU Service"]; 
+const termWeeks={"Term 1":13,"Term 2":13,"Term 3":9};
+let offers=JSON.parse(localStorage.getItem("mwareni_offers")||"[]");
+let expenses=JSON.parse(localStorage.getItem("mwareni_expenses")||"[]");
+let recordFilter="all";
+document.getElementById("oservice").innerHTML='<option value="Thursday CU Service">Thursday CU Service</option>';
+document.getElementById("secretaryReport").value=localStorage.getItem("mwareni_report")||"";
+document.getElementById("treasurerRemark").value=localStorage.getItem("mwareni_treasurer")||"";
+document.getElementById("handoverDate").value=localStorage.getItem("mwareni_handover")||"";
+const money=n=>"KSh "+Number(n).toLocaleString("en-KE",{minimumFractionDigits:2,maximumFractionDigits:2});
+function updateWeeks(){
+ const term=oterm.value, n=termWeeks[term]||0;
+ oweek.innerHTML='<option value="">Select week</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join("");
+}
+oterm.addEventListener("change",updateWeeks);
+updateWeeks();
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));}
+function save(){localStorage.setItem("mwareni_offers",JSON.stringify(offers));localStorage.setItem("mwareni_expenses",JSON.stringify(expenses));}
+function totals(){return {col:offers.reduce((a,x)=>a+Number(x.amount),0),used:expenses.reduce((a,x)=>a+Number(x.amount),0)}}
+function updateQuickWeeks(){
+ const term=qterm.value,n=termWeeks[term]||0;
+ qweek.innerHTML='<option value="">Select week</option>'+Array.from({length:n},(_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join("");
+}
+qterm.addEventListener("change",updateQuickWeeks);
+updateQuickWeeks();
+
+quickExpenseForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ expenses.push({term:qterm.value,week:Number(qweek.value),date:qdate.value,desc:qpurpose.value,amount:Number(qamount.value),given:qgiven.value,explain:qexplain.value});
+ save();e.target.reset();updateQuickWeeks();render();alert("Money used has been recorded successfully.");
+});
+
+
+let auditLog=JSON.parse(localStorage.getItem("mwareni_audit")||"[]");
+const savedOfficers=JSON.parse(localStorage.getItem("mwareni_officers")||"{}");
+const savedOpenings=JSON.parse(localStorage.getItem("mwareni_openings")||"{}");
+function logAction(action,details){
+ auditLog.unshift({time:new Date().toLocaleString(),action,details});
+ auditLog=auditLog.slice(0,300);
+ localStorage.setItem("mwareni_audit",JSON.stringify(auditLog));
+}
+function saveOfficers(){
+ const d={patron:offPatron.value,chair:offChair.value,secretary:offSecretary.value,treasurer:offTreasurer.value,other:offOther.value,year:academicYear.value};
+ localStorage.setItem("mwareni_officers",JSON.stringify(d));logAction("Updated officers","CU officers and administration details saved.");alert("CU officers saved.");
+}
+function loadOfficers(){
+ offPatron.value=savedOfficers.patron||"";offChair.value=savedOfficers.chair||"";offSecretary.value=savedOfficers.secretary||"";offTreasurer.value=savedOfficers.treasurer||"";offOther.value=savedOfficers.other||"";academicYear.value=savedOfficers.year||"2026";
+}
+function termStats(term){
+ const weeks=termWeeks[term], income=offers.filter(x=>x.term===term).reduce((a,x)=>a+Number(x.amount),0);
+ const spent=expenses.filter(x=>x.term===term).reduce((a,x)=>a+Number(x.amount),0);
+ const opening=Number(savedOpenings[term]||0);
+ return {weeks,income,spent,opening,closing:opening+income-spent};
+}
+function renderTermReport(){
+ const s=termStats(reportTerm.value);
+ rOpening.textContent=money(s.opening);rCollected.textContent=money(s.income);rSpent.textContent=money(s.spent);rClosing.textContent=money(s.closing);
+ reportRows.innerHTML=`<tr><td>Opening Balance</td><td>${money(s.opening)}</td></tr><tr><td>Thursday CU Offering</td><td>${money(s.income)}</td></tr><tr><td>Expenditure</td><td>${money(s.spent)}</td></tr><tr><td>Closing Balance</td><td>${money(s.closing)}</td></tr>`;
+ const summaries=JSON.parse(localStorage.getItem("mwareni_term_summaries")||"{}");termSummary.value=summaries[reportTerm.value]||"";
+}
+function saveTermReport(){
+ const d=JSON.parse(localStorage.getItem("mwareni_term_summaries")||"{}");d[reportTerm.value]=termSummary.value;localStorage.setItem("mwareni_term_summaries",JSON.stringify(d));logAction("Saved term report",reportTerm.value);alert("Term report saved.");
+}
+function renderAudit(){
+ auditRows.innerHTML=auditLog.length?auditLog.map(x=>`<tr><td>${esc(x.time)}</td><td>${esc(x.action)}</td><td>${esc(x.details)}</td></tr>`).join(""):`<tr><td colspan="3" class="center muted">No activity recorded.</td></tr>`;
+}
+function clearAudit(){if(confirm("Clear the audit log?")){auditLog=[];localStorage.setItem("mwareni_audit","[]");renderAudit();}}
+function saveOpening(){
+ const d=JSON.parse(localStorage.getItem("mwareni_openings")||"{}");d[dashboardTerm.value]=Number(openingBalance.value||0);localStorage.setItem("mwareni_openings",JSON.stringify(d));logAction("Updated opening balance",`${dashboardTerm.value}: ${money(d[dashboardTerm.value])}`);
+}
+function render(){
+ const t=totals(),bal=t.col-t.used;
+ total.textContent=money(t.col);used.textContent=money(t.used);count.textContent=offers.length;balance.textContent=money(bal);
+ aTotal.textContent=money(t.col);aUsed.textContent=money(t.used);aBalance.textContent=money(bal);aAvg.textContent=money(offers.length?t.col/offers.length:0);
+ const visibleOffers=recordFilter==="all"?offers:offers.filter(x=>x.term===recordFilter);
+offerRows.innerHTML=visibleOffers.length?visibleOffers.map(x=>{const i=offers.indexOf(x);return `<tr><td>${esc(x.term)}</td><td>${x.week}</td><td>${x.date}</td><td>${esc(x.service)}</td><td>${money(x.amount)}</td><td>${esc(x.collector)}</td><td><button class="danger" onclick="delOffer(${i})">Delete</button></td></tr>`}).join(""):`<tr><td colspan="7" class="center muted">No offering records for this selection.</td></tr>`;
+ expenseRows.innerHTML=expenses.length?expenses.map((x,i)=>`<tr><td>${esc(x.term)}</td><td>${x.week||""}</td><td>${x.date}</td><td>${esc(x.desc)}</td><td>${money(x.amount)}</td><td>${esc(x.given)}</td><td>${esc(x.explain||"")}</td><td><button class="danger" onclick="delExpense(${i})">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="center muted">No expenses yet.</td></tr>`;
+ serviceCards.innerHTML=Object.entries(termWeeks).map(([term,weeks])=>{let arr=offers.filter(x=>x.term===term),sum=arr.reduce((a,x)=>a+Number(x.amount),0);return `<div class="service-card"><div class="service-head"><strong>${term} — ${weeks} Weeks</strong><span class="pill">${money(sum)}</span></div><small>${arr.length} Thursday collection record(s)</small><table><tr><th>Week</th><th>Date</th><th>Amount</th><th>Collector</th></tr>${arr.map(x=>`<tr><td>${x.week}</td><td>${x.date}</td><td>${money(x.amount)}</td><td>${esc(x.collector)}</td></tr>`).join("")}</table></div>`}).join("");
+ analysisRows.innerHTML=Object.entries(termWeeks).map(([term,weeks])=>{let arr=offers.filter(x=>x.term===term),sum=arr.reduce((a,x)=>a+Number(x.amount),0),share=t.col?sum/t.col*100:0;return `<tr><td>${term}</td><td>${weeks}</td><td>${arr.length}</td><td>${money(sum)}</td><td>${share.toFixed(1)}%</td></tr>`}).join("");
+ termRows.innerHTML=`<tr><td>Current Term</td><td>${money(t.col)}</td><td>${money(t.used)}</td><td>${money(bal)}</td><td>________________</td></tr>`;
+ sigCollected.value=t.col.toFixed(2);sigUsed.value=t.used.toFixed(2);sigBalance.value=bal.toFixed(2);
+renderDashboard();
+}
+function renderDashboard(){
+ const term=dashboardTerm.value;
+ const openings=JSON.parse(localStorage.getItem("mwareni_openings")||"{}");
+ openingBalance.value=Number(openings[term]||0);
+
+ const weeks=termWeeks[term];
+ const rows=offers.filter(x=>x.term===term);
+ const used=expenses.filter(x=>x.term===term).reduce((a,x)=>a+Number(x.amount),0);
+ const collected=rows.reduce((a,x)=>a+Number(x.amount),0);
+ const uniqueWeeks=[...new Set(rows.map(x=>Number(x.week)))].filter(x=>x>=1&&x<=weeks);
+ const recorded=uniqueWeeks.length;
+ const remaining=Math.max(weeks-recorded,0);
+ dashboardTitle.textContent=`${term} Progress — ${weeks} Weeks`;
+ weeksExpected.textContent=weeks;
+ weeksRecorded.textContent=recorded;
+ weeksRemaining.textContent=remaining;
+ termBalance.textContent=money(collected-used);
+ termProgress.style.width=(weeks?Math.min(recorded/weeks*100,100):0)+"%";
+}
+function filterRecords(term){recordFilter=term;render();}
+function backupData(){
+ const data={school:"Mwareni Senior School",organization:"Christian Union (CU)",offers,expenses,auditLog,officers:JSON.parse(localStorage.getItem("mwareni_officers")||"{}"),openings:JSON.parse(localStorage.getItem("mwareni_openings")||"{}"),summaries:JSON.parse(localStorage.getItem("mwareni_term_summaries")||"{}"),report:secretaryReport.value,treasurer:treasurerRemark.value,handover:handoverDate.value};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Mwareni_Senior_School_CU_Backup.json";a.click();
+}
+function restoreData(event){
+ const file=event.target.files[0]; if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   if(!Array.isArray(d.offers)||!Array.isArray(d.expenses)) throw new Error("Invalid backup");
+   offers=d.offers;expenses=d.expenses;
+   localStorage.setItem("mwareni_audit",JSON.stringify(d.auditLog||[]));
+   localStorage.setItem("mwareni_officers",JSON.stringify(d.officers||{}));
+   localStorage.setItem("mwareni_openings",JSON.stringify(d.openings||{}));
+   localStorage.setItem("mwareni_term_summaries",JSON.stringify(d.summaries||{}));
+   localStorage.setItem("mwareni_report",d.report||"");
+   localStorage.setItem("mwareni_treasurer",d.treasurer||"");
+   localStorage.setItem("mwareni_handover",d.handover||"");
+   save(); secretaryReport.value=d.report||""; treasurerRemark.value=d.treasurer||""; handoverDate.value=d.handover||"";
+   render(); alert("CU backup restored successfully.");
+  }catch(e){alert("That file is not a valid Mwareni CU backup.");}
+ };
+ reader.readAsText(file);
+}
+function showPage(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");render();}
+offerForm.addEventListener("submit",e=>{e.preventDefault();offers.push({term:oterm.value,week:Number(oweek.value),date:odate.value,service:"Thursday CU Service",amount:Number(oamount.value),collector:ocollector.value,remarks:oremarks.value});logAction("Added offering",`${oterm.value} Week ${oweek.value}: ${money(Number(oamount.value))}`);save();e.target.reset();render();});
+expenseForm.addEventListener("submit",e=>{e.preventDefault();expenses.push({term:eterm.value,date:edate.value,desc:edesc.value,amount:Number(eamount.value),given:egiven.value,explain:eexplain.value});logAction("Added expenditure",`${eterm.value}: ${money(Number(eamount.value))} — ${edesc.value}`);save();e.target.reset();render();});
+function delOffer(i){if(confirm("Delete this offering record?")){logAction("Deleted offering",`${offers[i].term} Week ${offers[i].week}: ${money(Number(offers[i].amount))}`);offers.splice(i,1);save();render();}}
+function delExpense(i){if(confirm("Delete this expense?")){logAction("Deleted expenditure",`${expenses[i].term}: ${money(Number(expenses[i].amount))} — ${expenses[i].desc}`);expenses.splice(i,1);save();render();}}
+function clearOffers(){if(confirm("Delete all offering records?")){offers=[];save();render();}}
+function saveReport(){localStorage.setItem("mwareni_report",secretaryReport.value);alert("Secretary report saved.");}
+function saveVerification(){localStorage.setItem("mwareni_treasurer",treasurerRemark.value);localStorage.setItem("mwareni_handover",handoverDate.value);alert("Verification details saved.");}
+function exportCSV(){let rows=[["Term","Week","Date","Service","Amount","Collector","Remarks"],...offers.map(x=>[x.term,x.week,x.date,x.service,x.amount,x.collector,x.remarks])];let csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Mwareni_Senior_School_CU_Offering.csv";a.click();}
+loadOfficers();
+render();
+renderTermReport();
+renderAudit();
+</script>
+</body>
+</html>
